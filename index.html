@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Исполнение и анализ бюджетной политики Курской области — презентация</title>
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body{font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+    .card {background: white; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,0.06);}
+  </style>
+</head>
+<body class="bg-gray-50 text-slate-800 leading-relaxed">
+  <div class="max-w-6xl mx-auto p-6">
+    <header class="flex items-start gap-4 mb-6">
+      <div class="w-14 h-14 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold text-lg">КР</div>
+      <div>
+        <h1 class="text-2xl font-semibold">Исполнение и анализ бюджетной политики Курской области</h1>
+        <p class="text-sm text-slate-500">Сводная презентация по данным на 01.10.2025 — ключевые индикаторы, исполнение бюджета, долговые параметры и целевые расходы.</p>
+      </div>
+    </header>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left column: summary and KPIs -->
+      <section class="lg:col-span-1 space-y-4">
+        <div class="card p-4">
+          <h2 class="text-lg font-medium mb-2">Ключевые темпы прироста (с 01.10.2024)</h2>
+          <ul class="text-sm space-y-1 text-slate-700">
+            <li>НДФЛ — <strong>112%</strong></li>
+            <li>УСН — <strong>110,9%</strong></li>
+            <li>ПСН — <strong>87,8%</strong></li>
+            <li>Доходы от продажи активов — <strong>209,4%</strong></li>
+          </ul>
+          <p class="mt-3 text-sm text-slate-500">Вывод: позитивная, структурно-неоднородная динамика — устойчивый рост налоговых поступлений от физических лиц и единичные крупные операции с госимуществом.</p>
+        </div>
+
+        <div class="card p-4">
+          <h3 class="text-lg font-medium mb-2">Кредитный рейтинг (подтверждение 24.09.2025)</h3>
+          <p class="text-sm text-slate-700">АКРА: <strong>A+(RU)</strong>, прогноз — «Развивающийся». Основные факторы: консервативная долговая политика, умеренно сильный бюджетный профиль, зависимость от металлургии.</p>
+        </div>
+
+        <div class="card p-4">
+          <h3 class="text-lg font-medium mb-2">Долговая структура (на 01.10.2025)</h3>
+          <p class="text-sm text-slate-700">Итого долговых обязательств: <strong>13 292 107 364,99</strong> (руб.) — бюджетные кредиты составляют ~<strong>96,4%</strong>, кредиты банков — 195 000 000.</p>
+          <p class="mt-2 text-xs text-slate-500">Комментарий: консервативная политика — низкий объем гарантий (≈2,2%), регион практически не использует рынок капитала.</p>
+        </div>
+      </section>
+
+      <!-- Middle column: charts -->
+      <section class="lg:col-span-2 space-y-6">
+        <div class="card p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-medium">Динамика исполнения основных показателей бюджета (01.10.2023 — 01.10.2025)</h2>
+            <span class="text-sm text-slate-500">тыс. (единицы, как в исходных данных)</span>
+          </div>
+          <canvas id="budgetLineChart" height="160"></canvas>
+          <div class="mt-3 text-sm text-slate-600">
+            <strong>Вывод:</strong> профицит 2025 года — <strong>2 059,1</strong>, что составляет ~<strong>5,7%</strong> от общих доходов. Сигнал — грамотная финансовая политика и управление.
+          </div>
+        </div>
+
+        <div class="card p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-md font-medium mb-2">Темпы прироста — налоги и продажи активов</h3>
+            <canvas id="growthBarChart" height="160"></canvas>
+            <p class="mt-2 text-xs text-slate-500">НДФЛ и УСН — стабильный рост, ПСН снижается; продажа активов — единичный пик.</p>
+          </div>
+
+          <div>
+            <h3 class="text-md font-medium mb-2">Структура поступлений (выбранные позиции 01.10.2025)</h3>
+            <canvas id="revenuePieChart" height="160"></canvas>
+            <p class="mt-2 text-xs text-slate-500">Налог на прибыль отстает от плана, НДФЛ и неналоговые поступления демонстрируют разную динамику.</p>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <h3 class="text-md font-medium mb-2">Поступления в областной бюджет — исполнение на 01.10.2025</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-slate-600">
+                <tr>
+                  <th class="py-2">Показатель</th>
+                  <th class="py-2">Факт (на 01.10.2025)</th>
+                  <th class="py-2">% выполнения плана 2025</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t"><td class="py-2">Доходы бюджета — Всего</td><td class="py-2">173 376 462</td><td class="py-2">143,7%</td></tr>
+                <tr class="border-t"><td class="py-2">Налоговые и неналоговые доходы, всего</td><td class="py-2">50 903 289</td><td class="py-2">70,1%</td></tr>
+                <tr class="border-t"><td class="py-2">Налог на прибыль организаций</td><td class="py-2">13 013 465</td><td class="py-2">49,2%</td></tr>
+                <tr class="border-t"><td class="py-2">НДФЛ</td><td class="py-2">17 469 999</td><td class="py-2">81,0%</td></tr>
+                <tr class="border-t"><td class="py-2">Неналоговые доходы</td><td class="py-2">3 155 608</td><td class="py-2">126,8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">Комментарий: сильное перевыполнение по общим доходам обусловлено разовыми операциями и отличиями в структуре поступлений — при этом ключевые налоговые статьи (налог на прибыль) отстают.</p>
+        </div>
+      </section>
+
+      <!-- Full width: target expenses and institution report -->
+      <section class="lg:col-span-3 space-y-4">
+        <div class="card p-4">
+          <h2 class="text-lg font-medium mb-2">Целевые статьи расходов (2025)</h2>
+          <ul class="list-disc pl-5 text-sm text-slate-700 space-y-1">
+            <li>Модернизация первичного звена здравоохранения</li>
+            <li>Оснащение сосудистых центров</li>
+            <li>Препараты для онкологии; системы мониторинга глюкозы у детей</li>
+            <li>Создание женских консультаций в сельской местности</li>
+            <li>Бюджетные инвестиции в объекты гос. собственности</li>
+            <li>Премия Губернатора выпускникам с наивысшими результатами ЕГЭ</li>
+            <li>Школы креативных индустрий, поддержка культуры и спорта, комфортная городская среда</li>
+          </ul>
+        </div>
+
+        <div class="card p-4">
+          <h2 class="text-lg font-medium mb-2">Отчет об исполнении плана финансово-хозяйственной деятельности (учреждение)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="text-slate-600">
+                <tr>
+                  <th class="py-2">Показатель</th>
+                  <th class="py-2">Утверждено (руб.)</th>
+                  <th class="py-2">Исполнено (руб.)</th>
+                  <th class="py-2">Отклонение (руб.)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t"><td class="py-2">Доходы - всего</td><td class="py-2">26 920 721 104,91</td><td class="py-2">19 379 421 486,40</td><td class="py-2">-7 541 299 618,51</td></tr>
+                <tr class="border-t"><td class="py-2">Расходы - всего</td><td class="py-2">27 242 370 095,72</td><td class="py-2">18 547 329 342,50</td><td class="py-2">-8 695 040 753,22</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-3 text-sm text-slate-500">Уровень исполнения: доходов — 72%, расходов — 68%. Основная проблема — значительное отклонение факта от плана и системный срыв выполнения госзаданий.</p>
+        </div>
+
+        <footer class="text-xs text-slate-500 py-4">Источник: данные, предоставленные пользователем (состояние на 01.10.2025). Интерпретации и выводы — на основе этих данных.</footer>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Data from the provided document
+    const budgetData = {
+      labels: ['01.10.2023','01.10.2024','01.10.2025'],
+      revenues: [33509.7, 34504.9, 35890.3],
+      expenses: [34122.1, 33339.3, 33831.2],
+      deficit: [-612.4, 1165.6, 2059.1]
+    };
+
+    const ctx = document.getElementById('budgetLineChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: budgetData.labels,
+        datasets: [
+          { label: 'Доходы', data: budgetData.revenues, tension:0.3, borderWidth:2, fill:false },
+          { label: 'Расходы', data: budgetData.expenses, tension:0.3, borderWidth:2, fill:false },
+          { label: 'Дефицит/профицит', data: budgetData.deficit, tension:0.3, borderWidth:2, fill:false, yAxisID: 'y1' }
+        ]
+      },
+      options: {
+        responsive:true,
+        interaction: {mode:'index', intersect:false},
+        scales: {
+          y: { title: {display:true, text:'Сумма (ед.)'} },
+          y1: { position: 'right', grid: { drawOnChartArea: false }, title: {display:true, text:'Дефицит/профицит'} }
+        }
+      }
+    });
+
+    // Growth rates chart
+    const growthLabels = ['НДФЛ','УСН','ПСН','Продажа активов'];
+    const growthData = [112, 110.9, 87.8, 209.4];
+    const gctx = document.getElementById('growthBarChart').getContext('2d');
+    new Chart(gctx, {
+      type: 'bar',
+      data: { labels: growthLabels, datasets:[{ label: 'Темп, %', data: growthData, borderWidth:1 }] },
+      options: { responsive:true, scales: { y: { beginAtZero:true } } }
+    });
+
+    // Revenue structure pie (selected items from the report)
+    const pieLabels = ['Налог на прибыль', 'НДФЛ', 'Неналоговые', 'Прочие/Иное'];
+    const pieData = [13013465, 17469999, 3155608, (173376462 - (13013465+17469999+3155608))];
+    const pctx = document.getElementById('revenuePieChart').getContext('2d');
+    new Chart(pctx, {
+      type: 'pie',
+      data: { labels: pieLabels, datasets:[{ label:'Суммы', data: pieData }] },
+      options: { responsive:true }
+    });
+  </script>
+</body>
+</html>
